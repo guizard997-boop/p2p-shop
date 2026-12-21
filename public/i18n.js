@@ -1,14 +1,35 @@
 const T={
-ru:{hero:'Зарабатывай на P2P',sub:'Видеоуроки по P2P-арбитражу: связки, безопасность, практика. Оплатил — сразу скачал 🚀',cat:'Пакет',title:'Видеообучения',som:'сом',buy:'Купить',email:'Ваш email',pay:'Оплатить',cancel:'Отмена',err:'Ошибка',
+ru:{brand:'P2P Academy',navC:'Курсы',navF:'Преимущества',navQ:'FAQ',badge:'Онлайн-курсы по P2P',
+ hero:'Зарабатывай на P2P',sub:'Видеоуроки по P2P-арбитражу: связки, безопасность, практика. Оплатил — сразу скачал 🚀',
+ choose:'Выбрать курс',more:'Узнать больше',all:'Все',
+ f1:'Мгновенный доступ',f1d:'Ссылка сразу после оплаты',f2:'Скачивание',f2d:'Видео остаётся у вас',
+ f3:'Любое устройство',f3d:'Телефон, планшет, ПК',f4:'Безопасная оплата',f4d:'Через FreedomPay',
+ popular:'Популярные курсы',pick:'Выберите курс для себя',
+ faq:'Частые вопросы',faqT:'Ответы на ваши вопросы',
+ q1:'Как получить доступ к видео?',a1:'Нажмите «Купить», оплатите картой через FreedomPay, и на странице появится кнопка скачивания.',
+ q2:'Сколько действует ссылка?',a2:'Ссылка на страницу оплаченного заказа постоянная, сохраните её и скачивайте, когда нужно.',
+ q3:'Можно ли смотреть с телефона?',a3:'Да, файл скачивается на любое устройство и открывается обычным видеоплеером.',
+ ctaT:'Начните обучение уже сегодня',ctaD:'Выберите курс и получите доступ сразу после оплаты',
+ rights:'Все права защищены.',pack:'Курс',
+ som:'сом',buy:'Купить',email:'Ваш email',pay:'Оплатить',cancel:'Отмена',err:'Ошибка',
  checking:'Проверяем оплату...',nf:'Заказ не найден',paid:'Оплачено',dl:'Скачать видео',
- keep:'Сохраните эту страницу, ссылка будет работать всегда.',notyet:'Оплата пока не подтверждена. Обновите страницу позже.',
- scan:'Отсканируйте QR в приложении MBANK и оплатите',amount:'Сумма',wait:'Ожидаем поступление оплаты...',failed:'Оплата не прошла'},
-en:{hero:'Earn on P2P',sub:'P2P arbitrage video lessons: setups, safety, practice. Pay and download instantly 🚀',cat:'Pack',title:'Video courses',som:'KGS',buy:'Buy',email:'Your email',pay:'Pay',cancel:'Cancel',err:'Error',
+ keep:'Сохраните эту страницу, ссылка будет работать всегда.',notyet:'Оплата пока не подтверждена. Обновите страницу позже.',failed:'Оплата не прошла'},
+en:{brand:'P2P Academy',navC:'Courses',navF:'Benefits',navQ:'FAQ',badge:'Online P2P courses',
+ hero:'Earn on P2P',sub:'P2P arbitrage video lessons: setups, safety, practice. Pay and download instantly 🚀',
+ choose:'Choose a course',more:'Learn more',all:'All',
+ f1:'Instant access',f1d:'Link right after payment',f2:'Downloadable',f2d:'The video stays with you',
+ f3:'Any device',f3d:'Phone, tablet, PC',f4:'Secure payment',f4d:'Via FreedomPay',
+ popular:'Popular courses',pick:'Pick a course for yourself',
+ faq:'FAQ',faqT:'Answers to your questions',
+ q1:'How do I get access to the video?',a1:'Press “Buy”, pay by card via FreedomPay, and a download button will appear on the page.',
+ q2:'How long does the link work?',a2:'The link to your paid order page is permanent. Save it and download whenever you need.',
+ q3:'Can I watch on my phone?',a3:'Yes, the file downloads to any device and opens in a regular video player.',
+ ctaT:'Start learning today',ctaD:'Choose a course and get access right after payment',
+ rights:'All rights reserved.',pack:'Course',
+ som:'KGS',buy:'Buy',email:'Your email',pay:'Pay',cancel:'Cancel',err:'Error',
  checking:'Checking payment...',nf:'Order not found',paid:'Paid',dl:'Download video',
- keep:'Save this page, the link will always work.',notyet:'Payment not confirmed yet. Refresh the page later.',
- scan:'Scan the QR in the MBANK app and pay',amount:'Amount',wait:'Waiting for the payment...',failed:'Payment failed'}};
+ keep:'Save this page, the link will always work.',notyet:'Payment not confirmed yet. Refresh the page later.',failed:'Payment failed'}};
 let L=localStorage.lang||(navigator.language.startsWith('ru')?'ru':'en');
 const t=k=>T[L][k];
 const setLang=l=>{localStorage.lang=l;location.reload()};
 document.documentElement.lang=L;
-document.write('<div style="text-align:right;font-family:sans-serif"><a href="#" style="color:#f0b90b" onclick="setLang(\'ru\')">RU</a> | <a href="#" style="color:#f0b90b" onclick="setLang(\'en\')">EN</a></div>');

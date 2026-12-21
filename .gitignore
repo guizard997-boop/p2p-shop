@@ -1,8 +1,5 @@
 .env
-.env.*
-!.env.example
-node_modules/
+node_modules
 orders.json
 videos/*
 !videos/.gitkeep
-.DS_Store

@@ -1,35 +1,45 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<style>
-body{font-family:system-ui,sans-serif;background:radial-gradient(circle at top,#1e2329,#0b0e11 60%);color:#eaecef;margin:0;padding:16px;max-width:900px;margin:auto}
-.hero{text-align:center;padding:30px 10px}
-.hero h1{font-size:clamp(28px,6vw,46px);margin:0;background:linear-gradient(90deg,#f0b90b,#0ecb81);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:#848e9c;font-size:17px}
-.tick{overflow:hidden;white-space:nowrap;background:#181a20;border-radius:10px;padding:8px 0;margin-bottom:10px}
-.tick span{display:inline-block;padding-left:100%;animation:m 22s linear infinite;color:#0ecb81;font-weight:700}
-@keyframes m{to{transform:translateX(-100%)}}
-.cat{background:#181a20;border:1px solid #2b3139;border-radius:16px;padding:16px;margin:18px 0;box-shadow:0 0 20px #f0b90b11}
-.n{display:inline-block;background:#f0b90b;color:#000;font-weight:800;border-radius:12px;padding:4px 14px;font-size:20px;margin-bottom:8px}
-.v{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0b0e11;padding:12px 14px;border-radius:12px;margin:8px 0;transition:.15s}
-.v:hover{transform:translateY(-2px);box-shadow:0 4px 14px #0ecb8133}
-.pr{background:#0ecb8122;color:#0ecb81;border-radius:20px;padding:3px 10px;font-weight:700;white-space:nowrap}
-button{background:#f0b90b;color:#000;border:0;padding:10px 16px;border-radius:10px;cursor:pointer;font-size:15px;font-weight:700}
-button:hover{background:#fcd535}
-#m{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center}
-#m div{background:#181a20;border:1px solid #f0b90b;padding:24px;border-radius:16px;width:300px}
-input{width:100%;padding:11px;margin:10px 0;box-sizing:border-box;border-radius:8px;border:1px solid #2b3139;background:#0b0e11;color:#fff}
-</style></head><body>
-<script src="/i18n.js"></script>
-<div class="hero"><h1 id="h"></h1><p id="sb"></p></div>
-<div class="tick"><span>💱 USDT ⇄ KGS &nbsp;•&nbsp; 🔄 BUY LOW → SELL HIGH &nbsp;•&nbsp; 📈 SPREAD &nbsp;•&nbsp; 🛡️ SAFE P2P &nbsp;•&nbsp; 💸 PROFIT &nbsp;•&nbsp; 🚀</span></div>
-<div id="list"></div>
-<div id="m"><div><b id="mt"></b><input id="em" type="email"><button id="pb" onclick="pay()"></button> <button id="cb" style="background:#2b3139;color:#fff" onclick="m.style.display='none'"></button><p id="err" style="color:#f6465d"></p></div></div>
+<link rel="stylesheet" href="/style.css"><script src="/i18n.js"></script></head><body>
+<div class="w">
+<nav><a class="logo" href="/"><i>▶</i><span id="br"></span></a>
+ <div class="menu"><a href="#courses" id="n1"></a><a href="#why" id="n2"></a><a href="#faq" id="n3"></a></div>
+ <div class="lang"><a href="#" id="lr" onclick="setLang('ru');return false">RU</a><a href="#" id="le" onclick="setLang('en');return false">EN</a></div></nav>
+<section class="hero"><div><span class="badge" id="bd"></span><h1 id="h"></h1><p id="sb"></p>
+ <a class="btn" href="#courses" id="b1"></a> <a class="btn o" href="#why" id="b2"></a></div>
+ <div class="art"><span>▶</span></div></section>
+<div class="feat" id="why">
+ <div><em>⚡</em><span><b id="f1"></b><span id="f1d"></span></span></div>
+ <div><em>⬇️</em><span><b id="f2"></b><span id="f2d"></span></span></div>
+ <div><em>📱</em><span><b id="f3"></b><span id="f3d"></span></span></div>
+ <div><em>🛡️</em><span><b id="f4"></b><span id="f4d"></span></span></div></div>
+<section id="courses"><div class="sm" id="pp"></div><h2 id="pk"></h2><div class="chips" id="chips"></div><div class="grid" id="grid"></div></section>
+<section id="faq" style="margin-top:50px"><div class="sm" id="fq"></div><h2 id="fqt"></h2>
+ <details><summary id="q1"></summary><p id="a1"></p></details>
+ <details><summary id="q2"></summary><p id="a2"></p></details>
+ <details><summary id="q3"></summary><p id="a3"></p></details></section>
+<div class="cta"><div><h2 id="ct"></h2><p id="cd"></p></div><a class="btn" href="#courses" id="cb"></a></div>
+<footer><span class="logo" style="font-size:16px"><i>▶</i><span id="br2"></span></span><span id="rt"></span></footer>
+</div>
+<div id="m"><div><b id="mt"></b><input id="em" type="email"><button class="btn" id="pb" onclick="pay()"></button> <button class="btn o" id="cn" onclick="m.style.display='none'"></button><p id="err" style="color:#ff6b81"></p></div></div>
 <script>
-document.title=h.textContent=t('hero');sb.textContent=t('sub');em.placeholder=t('email');pb.textContent=t('pay');cb.textContent=t('cancel');
+const set=(id,k)=>document.getElementById(id).textContent=t(k);
+[['br','brand'],['br2','brand'],['n1','navC'],['n2','navF'],['n3','navQ'],['bd','badge'],['sb','sub'],['b1','choose'],['b2','more'],
+ ['f1','f1'],['f1d','f1d'],['f2','f2'],['f2d','f2d'],['f3','f3'],['f3d','f3d'],['f4','f4'],['f4d','f4d'],
+ ['pp','popular'],['pk','pick'],['fq','faq'],['fqt','faqT'],['q1','q1'],['a1','a1'],['q2','q2'],['a2','a2'],['q3','q3'],['a3','a3'],
+ ['ct','ctaT'],['cd','ctaD'],['cb','choose'],['pb','pay'],['cn','cancel']].forEach(a=>set(a[0],a[1]));
+document.getElementById('rt').textContent='© '+new Date().getFullYear()+' '+t('brand')+'. '+t('rights');
+document.title=t('hero');document.getElementById('em').placeholder=t('email');
+document.getElementById(L==='ru'?'lr':'le').className='on';
+const words=t('hero').split(' ');const last=words.pop();
+h.innerHTML=words.join(' ')+' <span class="g">'+last+'</span>';
 if(new URLSearchParams(location.search).get('failed'))alert(t('failed'));
-let cur;
-fetch('/api/catalog').then(r=>r.json()).then(cs=>{
- list.innerHTML=cs.map(c=>`<div class="cat"><span class="n">#${c.id}</span>`+c.videos.map(v=>`<div class="v"><span>🎬 ${v.title[L]}</span><span><span class="pr">${v.price} ${t('som')}</span> <button onclick="buy('${v.id}','${v.title[L]}')">${t('buy')}</button></span></div>`).join('')+`</div>`).join('');
-});
+let cur,data=[];
+fetch('/api/catalog').then(r=>r.json()).then(cs=>{data=cs;
+ chips.innerHTML=`<button class="on" onclick="show(0,this)">${t('all')}</button>`+cs.map(c=>`<button onclick="show(${c.id},this)">#${c.id}</button>`).join('');show(0)});
+function show(id,btn){
+ if(btn){document.querySelectorAll('.chips button').forEach(b=>b.className='');btn.className='on'}
+ grid.innerHTML=data.filter(c=>!id||c.id===id).map(c=>c.videos.map(v=>`<div class="card"><div class="th"><span class="tag">#${c.id}</span>🎬</div><div class="cb"><h3>${v.title[L]}</h3><div class="row"><span class="price">${v.price} <small>${t('som')}</small></span><button class="btn" onclick="buy('${v.id}','${v.title[L].replace(/'/g,'')}')">${t('buy')}</button></div></div></div>`).join('')).join('');
+}
 function buy(id,x){cur=id;mt.textContent=x;m.style.display='flex'}
 async function pay(){
  err.textContent='';
