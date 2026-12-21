@@ -1,9 +1,100 @@
-{"categories":[
- {"id":1,"videos":[
-  {"id":"v1","title":{"ru":"Урок 1","en":"Lesson 1"},"price":1000,"file":"1-1.mp4"},
-  {"id":"v2","title":{"ru":"Урок 2","en":"Lesson 2"},"price":1500,"file":"1-2.mp4"}]},
- {"id":2,"videos":[
-  {"id":"v3","title":{"ru":"Урок 1","en":"Lesson 1"},"price":2000,"file":"2-1.mp4"}]},
- {"id":3,"videos":[
-  {"id":"v4","title":{"ru":"Урок 1","en":"Lesson 1"},"price":2500,"file":"3-1.mp4"}]}
-]}
+{
+ "categories": [
+  {
+   "id": 1,
+   "name": {
+    "ru": "Арбитраж с нуля",
+    "en": "Arbitrage from scratch"
+   },
+   "videos": []
+  },
+  {
+   "id": 2,
+   "name": {
+    "ru": "Арбитраж без карт",
+    "en": "Arbitrage without cards"
+   },
+   "videos": []
+  },
+  {
+   "id": 3,
+   "name": {
+    "ru": "Арбитраж с картами",
+    "en": "Arbitrage with cards"
+   },
+   "videos": []
+  },
+  {
+   "id": 4,
+   "name": {
+    "ru": "Арбитраж международный",
+    "en": "International arbitrage"
+   },
+   "videos": []
+  },
+  {
+   "id": 5,
+   "name": {
+    "ru": "Арбитраж внутри СНГ",
+    "en": "Arbitrage within the CIS"
+   },
+   "videos": []
+  },
+  {
+   "id": 6,
+   "name": {
+    "ru": "P2P-связки: белый треугольник",
+    "en": "P2P setups: white triangle"
+   },
+   "videos": []
+  },
+  {
+   "id": 7,
+   "name": {
+    "ru": "P2P: чёрный треугольник",
+    "en": "P2P: black triangle"
+   },
+   "videos": []
+  },
+  {
+   "id": 8,
+   "name": {
+    "ru": "P2P: что такое фьючерсы",
+    "en": "P2P: what are futures"
+   },
+   "videos": []
+  },
+  {
+   "id": 9,
+   "name": {
+    "ru": "Арбитраж: основа",
+    "en": "Arbitrage: the basics"
+   },
+   "videos": []
+  },
+  {
+   "id": 10,
+   "name": {
+    "ru": "Обучение: купля-продажа тезера",
+    "en": "Training: buying and selling Tether"
+   },
+   "videos": []
+  },
+  {
+   "id": 11,
+   "name": {
+    "ru": "Обучение: что такое тезер",
+    "en": "Training: what is Tether"
+   },
+   "videos": []
+  },
+  {
+   "id": 12,
+   "name": {
+    "ru": "Тезер с нуля",
+    "en": "Tether from scratch"
+   },
+   "videos": []
+  }
+ ]
+}

@@ -28,7 +28,7 @@ h2{font-size:clamp(24px,4vw,34px);margin:4px 0 16px}.sm{color:#a78bfa;font-size:
 .card{background:#110d22;border:1px solid #221c40;border-radius:18px;overflow:hidden;transition:.2s}
 .card:hover{transform:translateY(-4px);border-color:#7c4dff88;box-shadow:0 10px 30px #6d3df533}
 .th{height:120px;background:linear-gradient(135deg,#2a1670,#0f0a24);display:grid;place-items:center;font-size:40px;position:relative}
-.tag{position:absolute;left:10px;top:10px;background:#7c4dff;color:#fff;font-size:12px;font-weight:700;border-radius:8px;padding:3px 9px}
+.tag{position:absolute;left:10px;right:10px;top:10px;width:fit-content;max-width:calc(100% - 20px);font-size:11px;line-height:1.3;background:#7c4dff;color:#fff;font-size:12px;font-weight:700;border-radius:8px;padding:3px 9px}
 .cb{padding:14px}.cb h3{margin:0 0 14px;font-size:16px}
 .row{display:flex;justify-content:space-between;align-items:center}
 .price{font-weight:800;font-size:18px}.price small{font-size:12px;color:#a78bfa}

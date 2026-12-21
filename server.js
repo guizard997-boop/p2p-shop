@@ -15,7 +15,7 @@ const md5=s=>crypto.createHash('md5').update(s).digest('hex');
 const sign=(script,p)=>md5([script,...Object.keys(p).filter(k=>k!=='pg_sig').sort().map(k=>p[k]),E.FP_SECRET].join(';'));
 
 // Каталог (без имён файлов)
-app.get('/api/catalog',(req,res)=>res.json(catalog().categories.map(c=>({id:c.id,videos:c.videos.map(({id,title,price})=>({id,title,price}))}))));
+app.get('/api/catalog',(req,res)=>res.json(catalog().categories.map(c=>({id:c.id,name:c.name,videos:c.videos.map(({id,title,price})=>({id,title,price}))}))));
 
 // Создание заказа и переход на оплату
 app.post('/api/pay',async(req,res)=>{
@@ -79,7 +79,13 @@ app.post('/admin/login',(req,res)=>{
 app.get('/admin/api/catalog',auth,(req,res)=>res.json(catalog()));
 app.post('/admin/api/category',auth,(req,res)=>{
   const c=catalog(),id=Math.max(0,...c.categories.map(x=>x.id))+1;
-  c.categories.push({id,videos:[]});saveCat(c);res.json({id});
+  c.categories.push({id,name:{ru:req.body.nameRu||('Категория '+id),en:req.body.nameEn||req.body.nameRu||('Category '+id)},videos:[]});saveCat(c);res.json({id});
+});
+app.put('/admin/api/category/:id',auth,(req,res)=>{
+  const c=catalog(),k=c.categories.find(x=>x.id===Number(req.params.id));
+  if(!k)return res.status(404).json({error:'no category'});
+  k.name={ru:req.body.nameRu||(k.name&&k.name.ru)||'',en:req.body.nameEn||req.body.nameRu||(k.name&&k.name.en)||''};
+  saveCat(c);res.json({ok:true});
 });
 app.delete('/admin/api/category/:id',auth,(req,res)=>{
   const c=catalog();c.categories=c.categories.filter(x=>x.id!==Number(req.params.id));saveCat(c);res.json({ok:true});

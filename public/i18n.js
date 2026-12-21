@@ -11,7 +11,7 @@ ru:{brand:'P2P Academy',navC:'Курсы',navF:'Преимущества',navQ:'
  q3:'Можно ли смотреть с телефона?',a3:'Да, файл скачивается на любое устройство и открывается обычным видеоплеером.',
  ctaT:'Начните обучение уже сегодня',ctaD:'Выберите курс и получите доступ сразу после оплаты',
  rights:'Все права защищены.',pack:'Курс',
- som:'сом',buy:'Купить',email:'Ваш email',pay:'Оплатить',cancel:'Отмена',err:'Ошибка',
+ soon:'Видео скоро появятся',som:'сом',buy:'Купить',email:'Ваш email',pay:'Оплатить',cancel:'Отмена',err:'Ошибка',
  checking:'Проверяем оплату...',nf:'Заказ не найден',paid:'Оплачено',dl:'Скачать видео',
  keep:'Сохраните эту страницу, ссылка будет работать всегда.',notyet:'Оплата пока не подтверждена. Обновите страницу позже.',failed:'Оплата не прошла'},
 en:{brand:'P2P Academy',navC:'Courses',navF:'Benefits',navQ:'FAQ',badge:'Online P2P courses',
@@ -26,7 +26,7 @@ en:{brand:'P2P Academy',navC:'Courses',navF:'Benefits',navQ:'FAQ',badge:'Online 
  q3:'Can I watch on my phone?',a3:'Yes, the file downloads to any device and opens in a regular video player.',
  ctaT:'Start learning today',ctaD:'Choose a course and get access right after payment',
  rights:'All rights reserved.',pack:'Course',
- som:'KGS',buy:'Buy',email:'Your email',pay:'Pay',cancel:'Cancel',err:'Error',
+ soon:'Videos coming soon',som:'KGS',buy:'Buy',email:'Your email',pay:'Pay',cancel:'Cancel',err:'Error',
  checking:'Checking payment...',nf:'Order not found',paid:'Paid',dl:'Download video',
  keep:'Save this page, the link will always work.',notyet:'Payment not confirmed yet. Refresh the page later.',failed:'Payment failed'}};
 let L=localStorage.lang||(navigator.language.startsWith('ru')?'ru':'en');

@@ -25,12 +25,13 @@ async function init(){
  $('login').style.display='none';$('app').style.display='block';render(await r.json());orders();
 }
 function render(c){
- $('cats').innerHTML=c.categories.map(k=>`<div class="card"><h2>Категория ${k.id} <button class="r" onclick="delCat(${k.id})">Удалить</button></h2>
+ $('cats').innerHTML=c.categories.map(k=>`<div class="card"><h2>${k.id}. ${k.name?k.name.ru:'Категория'} <button onclick="renCat(${k.id})">✏️</button> <button class="r" onclick="delCat(${k.id})">Удалить</button></h2>
  ${k.videos.map(v=>`<div class="v"><span>${v.title.ru} / ${v.title.en} — ${v.price} сом <small>(${v.file})</small></span><button class="r" onclick="delVid('${v.id}')">✕</button></div>`).join('')}
  <div style="margin-top:10px"><input id="r${k.id}" placeholder="Название RU"><input id="e${k.id}" placeholder="Title EN"><input id="p${k.id}" type="number" placeholder="Цена" style="width:90px"><input id="f${k.id}" type="file" accept="video/*"><button onclick="addVid(${k.id})">Загрузить видео</button> <span id="s${k.id}"></span></div></div>`).join('');
 }
 async function reload(){render(await api('/admin/api/catalog'))}
-async function addCat(){await api('/admin/api/category','POST');reload()}
+async function addCat(){const ru=prompt('Название категории (RU)');if(!ru)return;const en=prompt('Category name (EN), можно оставить пустым')||ru;await api('/admin/api/category','POST',{nameRu:ru,nameEn:en});reload()}
+async function renCat(id){const ru=prompt('Новое название (RU)');if(!ru)return;const en=prompt('New name (EN)')||ru;await api('/admin/api/category/'+id,'PUT',{nameRu:ru,nameEn:en});reload()}
 async function delCat(id){if(confirm('Удалить категорию '+id+'?')){await api('/admin/api/category/'+id,'DELETE');reload()}}
 async function delVid(id){if(confirm('Удалить видео?')){await api('/admin/api/video/'+id,'DELETE');reload()}}
 function addVid(id){
