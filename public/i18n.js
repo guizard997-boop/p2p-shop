@@ -1,9 +1,9 @@
 const T={
-ru:{hero:'Лови спред. Зарабатывай на P2P 💸',sub:'Видеоуроки по P2P-арбитражу: связки, безопасность, практика. Оплатил — сразу скачал 🚀',cat:'Пакет',title:'Видеообучения',som:'сом',buy:'Купить',email:'Ваш email',pay:'Оплатить',cancel:'Отмена',err:'Ошибка',
+ru:{hero:'Зарабатывай на P2P',sub:'Видеоуроки по P2P-арбитражу: связки, безопасность, практика. Оплатил — сразу скачал 🚀',cat:'Пакет',title:'Видеообучения',som:'сом',buy:'Купить',email:'Ваш email',pay:'Оплатить',cancel:'Отмена',err:'Ошибка',
  checking:'Проверяем оплату...',nf:'Заказ не найден',paid:'Оплачено',dl:'Скачать видео',
  keep:'Сохраните эту страницу, ссылка будет работать всегда.',notyet:'Оплата пока не подтверждена. Обновите страницу позже.',
  scan:'Отсканируйте QR в приложении MBANK и оплатите',amount:'Сумма',wait:'Ожидаем поступление оплаты...',failed:'Оплата не прошла'},
-en:{hero:'Catch the spread. Earn on P2P 💸',sub:'P2P arbitrage video lessons: setups, safety, practice. Pay and download instantly 🚀',cat:'Pack',title:'Video courses',som:'KGS',buy:'Buy',email:'Your email',pay:'Pay',cancel:'Cancel',err:'Error',
+en:{hero:'Earn on P2P',sub:'P2P arbitrage video lessons: setups, safety, practice. Pay and download instantly 🚀',cat:'Pack',title:'Video courses',som:'KGS',buy:'Buy',email:'Your email',pay:'Pay',cancel:'Cancel',err:'Error',
  checking:'Checking payment...',nf:'Order not found',paid:'Paid',dl:'Download video',
  keep:'Save this page, the link will always work.',notyet:'Payment not confirmed yet. Refresh the page later.',
  scan:'Scan the QR in the MBANK app and pay',amount:'Amount',wait:'Waiting for the payment...',failed:'Payment failed'}};
