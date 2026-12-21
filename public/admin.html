@@ -1,0 +1,50 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Админка</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0b0e11;color:#eaecef;max-width:900px;margin:auto;padding:16px}
+h1,h2{color:#f0b90b}.card{background:#181a20;border:1px solid #2b3139;border-radius:12px;padding:14px;margin:12px 0}
+input{padding:9px;border-radius:8px;border:1px solid #2b3139;background:#0b0e11;color:#fff;margin:3px}
+button{background:#f0b90b;color:#000;border:0;padding:9px 14px;border-radius:8px;cursor:pointer;font-weight:700}
+.r{background:#f6465d;color:#fff}.v{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #2b3139}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px;border-bottom:1px solid #2b3139;text-align:left}
+</style></head><body>
+<div id="login" class="card"><h1>🔐 Вход</h1><input id="pw" type="password" placeholder="Пароль"> <button onclick="login()">Войти</button> <span id="le" style="color:#f6465d"></span></div>
+<div id="app" style="display:none">
+<h1>⚙️ Админка</h1>
+<button onclick="addCat()">➕ Добавить категорию</button>
+<div id="cats"></div>
+<h2>🧾 Заказы</h2><div class="card"><table id="orders"></table></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const api=(u,m='GET',b)=>fetch(u,{method:m,headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined}).then(r=>{if(r.status===401){location.reload()}return r.json()});
+async function login(){const r=await fetch('/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw.value})});
+ if(r.ok){init()}else $('le').textContent='Неверный пароль'}
+async function init(){
+ const r=await fetch('/admin/api/catalog');if(!r.ok)return;
+ $('login').style.display='none';$('app').style.display='block';render(await r.json());orders();
+}
+function render(c){
+ $('cats').innerHTML=c.categories.map(k=>`<div class="card"><h2>Категория ${k.id} <button class="r" onclick="delCat(${k.id})">Удалить</button></h2>
+ ${k.videos.map(v=>`<div class="v"><span>${v.title.ru} / ${v.title.en} — ${v.price} сом <small>(${v.file})</small></span><button class="r" onclick="delVid('${v.id}')">✕</button></div>`).join('')}
+ <div style="margin-top:10px"><input id="r${k.id}" placeholder="Название RU"><input id="e${k.id}" placeholder="Title EN"><input id="p${k.id}" type="number" placeholder="Цена" style="width:90px"><input id="f${k.id}" type="file" accept="video/*"><button onclick="addVid(${k.id})">Загрузить видео</button> <span id="s${k.id}"></span></div></div>`).join('');
+}
+async function reload(){render(await api('/admin/api/catalog'))}
+async function addCat(){await api('/admin/api/category','POST');reload()}
+async function delCat(id){if(confirm('Удалить категорию '+id+'?')){await api('/admin/api/category/'+id,'DELETE');reload()}}
+async function delVid(id){if(confirm('Удалить видео?')){await api('/admin/api/video/'+id,'DELETE');reload()}}
+function addVid(id){
+ const f=$('f'+id).files[0];if(!f)return alert('Выберите файл');
+ const x=new XMLHttpRequest();x.open('PUT','/admin/api/upload?name='+encodeURIComponent(f.name));
+ x.upload.onprogress=e=>$('s'+id).textContent=Math.round(e.loaded/e.total*100)+'%';
+ x.onload=async()=>{const d=JSON.parse(x.responseText);if(!d.file)return alert(d.error);
+  const r=await api('/admin/api/video','POST',{categoryId:id,titleRu:$('r'+id).value,titleEn:$('e'+id).value,price:$('p'+id).value,file:d.file});
+  if(r.error)alert(r.error);reload()};
+ x.send(f);
+}
+async function orders(){
+ const o=await api('/admin/api/orders');
+ $('orders').innerHTML='<tr><th>Дата</th><th>Email</th><th>Видео</th><th>Сумма</th><th>Статус</th></tr>'+o.map(x=>`<tr><td>${new Date(x.created).toLocaleString()}</td><td>${x.email}</td><td>${x.video}</td><td>${x.amount}</td><td>${x.paid?'✅ оплачен':'⏳'}</td></tr>`).join('');
+}
+init();
+</script></body></html>

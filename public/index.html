@@ -1,22 +1,34 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-body{font-family:system-ui,sans-serif;background:#0f1115;color:#eee;margin:0;padding:20px;max-width:900px;margin:auto}
-h1{text-align:center}h2{border-bottom:1px solid #333;padding-bottom:6px;margin-top:30px}
-.v{display:flex;justify-content:space-between;align-items:center;background:#1a1d24;padding:12px 16px;border-radius:10px;margin:8px 0}
-button{background:#3b82f6;color:#fff;border:0;padding:10px 16px;border-radius:8px;cursor:pointer;font-size:15px}
-#m{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center}
-#m div{background:#1a1d24;padding:24px;border-radius:12px;width:300px}
-input{width:100%;padding:10px;margin:10px 0;box-sizing:border-box;border-radius:6px;border:1px solid #444;background:#0f1115;color:#fff}
+body{font-family:system-ui,sans-serif;background:radial-gradient(circle at top,#1e2329,#0b0e11 60%);color:#eaecef;margin:0;padding:16px;max-width:900px;margin:auto}
+.hero{text-align:center;padding:30px 10px}
+.hero h1{font-size:clamp(28px,6vw,46px);margin:0;background:linear-gradient(90deg,#f0b90b,#0ecb81);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#848e9c;font-size:17px}
+.tick{overflow:hidden;white-space:nowrap;background:#181a20;border-radius:10px;padding:8px 0;margin-bottom:10px}
+.tick span{display:inline-block;padding-left:100%;animation:m 22s linear infinite;color:#0ecb81;font-weight:700}
+@keyframes m{to{transform:translateX(-100%)}}
+.cat{background:#181a20;border:1px solid #2b3139;border-radius:16px;padding:16px;margin:18px 0;box-shadow:0 0 20px #f0b90b11}
+.n{display:inline-block;background:#f0b90b;color:#000;font-weight:800;border-radius:12px;padding:4px 14px;font-size:20px;margin-bottom:8px}
+.v{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0b0e11;padding:12px 14px;border-radius:12px;margin:8px 0;transition:.15s}
+.v:hover{transform:translateY(-2px);box-shadow:0 4px 14px #0ecb8133}
+.pr{background:#0ecb8122;color:#0ecb81;border-radius:20px;padding:3px 10px;font-weight:700;white-space:nowrap}
+button{background:#f0b90b;color:#000;border:0;padding:10px 16px;border-radius:10px;cursor:pointer;font-size:15px;font-weight:700}
+button:hover{background:#fcd535}
+#m{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center}
+#m div{background:#181a20;border:1px solid #f0b90b;padding:24px;border-radius:16px;width:300px}
+input{width:100%;padding:11px;margin:10px 0;box-sizing:border-box;border-radius:8px;border:1px solid #2b3139;background:#0b0e11;color:#fff}
 </style></head><body>
 <script src="/i18n.js"></script>
-<h1 id="h"></h1><div id="list"></div>
-<div id="m"><div><b id="mt"></b><input id="em" type="email"><button id="pb" onclick="pay()"></button> <button id="cb" style="background:#444" onclick="m.style.display='none'"></button><p id="err" style="color:#f66"></p></div></div>
+<div class="hero"><h1 id="h"></h1><p id="sb"></p></div>
+<div class="tick"><span>💱 USDT ⇄ KGS &nbsp;•&nbsp; 🔄 BUY LOW → SELL HIGH &nbsp;•&nbsp; 📈 SPREAD &nbsp;•&nbsp; 🛡️ SAFE P2P &nbsp;•&nbsp; 💸 PROFIT &nbsp;•&nbsp; 🚀</span></div>
+<div id="list"></div>
+<div id="m"><div><b id="mt"></b><input id="em" type="email"><button id="pb" onclick="pay()"></button> <button id="cb" style="background:#2b3139;color:#fff" onclick="m.style.display='none'"></button><p id="err" style="color:#f6465d"></p></div></div>
 <script>
-document.title=h.textContent=t('title');em.placeholder=t('email');pb.textContent=t('pay');cb.textContent=t('cancel');
+document.title=h.textContent=t('hero');sb.textContent=t('sub');em.placeholder=t('email');pb.textContent=t('pay');cb.textContent=t('cancel');
 if(new URLSearchParams(location.search).get('failed'))alert(t('failed'));
 let cur;
 fetch('/api/catalog').then(r=>r.json()).then(cs=>{
- list.innerHTML=cs.map(c=>`<h2>${c.id}</h2>`+c.videos.map(v=>`<div class="v"><span>${v.title[L]} — ${v.price} ${t('som')}</span><button onclick="buy('${v.id}','${v.title[L]}')">${t('buy')}</button></div>`).join('')).join('');
+ list.innerHTML=cs.map(c=>`<div class="cat"><span class="n">#${c.id}</span>`+c.videos.map(v=>`<div class="v"><span>🎬 ${v.title[L]}</span><span><span class="pr">${v.price} ${t('som')}</span> <button onclick="buy('${v.id}','${v.title[L]}')">${t('buy')}</button></span></div>`).join('')+`</div>`).join('');
 });
 function buy(id,x){cur=id;mt.textContent=x;m.style.display='flex'}
 async function pay(){

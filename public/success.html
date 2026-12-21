@@ -1,15 +1,16 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<style>body{font-family:system-ui,sans-serif;background:#0f1115;color:#eee;text-align:center;padding:40px 20px}
-.d{display:inline-block;background:#22c55e;color:#fff;padding:14px 24px;border-radius:8px;text-decoration:none;font-size:18px}</style></head>
+<style>body{font-family:system-ui,sans-serif;background:radial-gradient(circle at top,#1e2329,#0b0e11 60%);color:#eaecef;text-align:center;padding:40px 20px}
+h1{background:linear-gradient(90deg,#f0b90b,#0ecb81);-webkit-background-clip:text;background-clip:text;color:transparent}
+.d{display:inline-block;background:#0ecb81;color:#000;font-weight:800;padding:16px 28px;border-radius:12px;text-decoration:none;font-size:20px;box-shadow:0 0 24px #0ecb8155}</style></head>
 <body><script src="/i18n.js"></script>
 <h1 id="s"></h1><div id="b"></div>
 <script>
-s.textContent=t('checking');
+s.textContent='⏳ '+t('checking');
 const id=new URLSearchParams(location.search).get('order');let n=0;
 async function check(){
  const r=await fetch('/api/order/'+id);if(!r.ok){s.textContent=t('nf');return}
  const d=await r.json();
- if(d.paid){s.textContent=t('paid')+': '+d.title[L];b.innerHTML='<a class="d" href="'+d.downloadUrl+'">'+t('dl')+'</a><p>'+t('keep')+'</p>'}
+ if(d.paid){s.textContent='✅ '+t('paid')+': '+d.title[L];b.innerHTML='<a class="d" href="'+d.downloadUrl+'">⬇️ '+t('dl')+'</a><p>'+t('keep')+'</p>'}
  else if(++n<30)setTimeout(check,2000);else s.textContent=t('notyet');
 }
 check();

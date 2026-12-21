@@ -66,4 +66,45 @@ app.get('/download/:id',(req,res)=>{
   res.download(f);
 });
 
+// ===== АДМИНКА =====
+const sessions=new Set();
+const cookie=req=>Object.fromEntries((req.headers.cookie||'').split(';').map(c=>c.trim().split('=')).filter(a=>a[0]));
+const auth=(req,res,next)=>sessions.has(cookie(req).adm)?next():res.status(401).json({error:'auth'});
+const saveCat=c=>fs.writeFileSync(path.join(__dirname,'catalog.json'),JSON.stringify(c,null,1));
+app.post('/admin/login',(req,res)=>{
+  if(!E.ADMIN_PASSWORD||req.body.password!==E.ADMIN_PASSWORD)return res.status(403).json({error:'Неверный пароль'});
+  const t=crypto.randomBytes(24).toString('hex');sessions.add(t);
+  res.setHeader('Set-Cookie',`adm=${t}; HttpOnly; Path=/; SameSite=Strict`);res.json({ok:true});
+});
+app.get('/admin/api/catalog',auth,(req,res)=>res.json(catalog()));
+app.post('/admin/api/category',auth,(req,res)=>{
+  const c=catalog(),id=Math.max(0,...c.categories.map(x=>x.id))+1;
+  c.categories.push({id,videos:[]});saveCat(c);res.json({id});
+});
+app.delete('/admin/api/category/:id',auth,(req,res)=>{
+  const c=catalog();c.categories=c.categories.filter(x=>x.id!==Number(req.params.id));saveCat(c);res.json({ok:true});
+});
+app.post('/admin/api/video',auth,(req,res)=>{
+  const {categoryId,titleRu,titleEn,price,file}=req.body,c=catalog();
+  const cat=c.categories.find(x=>x.id===Number(categoryId));
+  if(!cat||!file||!(Number(price)>0))return res.status(400).json({error:'Проверьте поля'});
+  cat.videos.push({id:'v'+Date.now(),title:{ru:titleRu||'Урок',en:titleEn||titleRu||'Lesson'},price:Number(price),file:path.basename(file)});
+  saveCat(c);res.json({ok:true});
+});
+app.delete('/admin/api/video/:id',auth,(req,res)=>{
+  const c=catalog();c.categories.forEach(x=>x.videos=x.videos.filter(v=>v.id!==req.params.id));saveCat(c);res.json({ok:true});
+});
+// Загрузка видео потоком (большие файлы)
+app.put('/admin/api/upload',auth,(req,res)=>{
+  const raw=path.basename(String(req.query.name||'')).replace(/[^\w.\-]/g,'_');
+  if(!/\.(mp4|mov|mkv|webm)$/i.test(raw))return res.status(400).json({error:'Только mp4, mov, mkv, webm'});
+  const f=Date.now()+'-'+raw;fs.mkdirSync(path.join(__dirname,'videos'),{recursive:true});
+  const ws=fs.createWriteStream(path.join(__dirname,'videos',f));
+  req.pipe(ws);ws.on('finish',()=>res.json({file:f}));ws.on('error',e=>res.status(500).json({error:e.message}));
+});
+app.get('/admin/api/orders',auth,(req,res)=>{
+  const db=load();
+  res.json(Object.entries(db).map(([id,o])=>({id,email:o.email,amount:o.amount,paid:o.paid,created:o.created,video:(findVideo(o.videoId)||{title:{ru:'?'}}).title.ru})).sort((a,b)=>b.created-a.created));
+});
+
 app.listen(E.PORT||3000,()=>console.log('Сайт запущен на порту',E.PORT||3000));
