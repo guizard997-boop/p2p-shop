@@ -1,0 +1,9 @@
+{"categories":[
+ {"id":1,"videos":[
+  {"id":"v1","title":{"ru":"Урок 1","en":"Lesson 1"},"price":1000,"file":"1-1.mp4"},
+  {"id":"v2","title":{"ru":"Урок 2","en":"Lesson 2"},"price":1500,"file":"1-2.mp4"}]},
+ {"id":2,"videos":[
+  {"id":"v3","title":{"ru":"Урок 1","en":"Lesson 1"},"price":2000,"file":"2-1.mp4"}]},
+ {"id":3,"videos":[
+  {"id":"v4","title":{"ru":"Урок 1","en":"Lesson 1"},"price":2500,"file":"3-1.mp4"}]}
+]}
