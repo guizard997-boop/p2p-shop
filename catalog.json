@@ -6,7 +6,17 @@
     "ru": "Арбитраж с нуля",
     "en": "Arbitrage from scratch"
    },
-   "videos": []
+   "videos": [
+    {
+     "id": "t1",
+     "title": {
+      "ru": "Тестовое видео",
+      "en": "Test video"
+     },
+     "price": 150,
+     "file": "test.mp4"
+    }
+   ]
   },
   {
    "id": 2,
@@ -14,7 +24,17 @@
     "ru": "Арбитраж без карт",
     "en": "Arbitrage without cards"
    },
-   "videos": []
+   "videos": [
+    {
+     "id": "t2",
+     "title": {
+      "ru": "Тестовое видео",
+      "en": "Test video"
+     },
+     "price": 150,
+     "file": "test.mp4"
+    }
+   ]
   },
   {
    "id": 3,
@@ -22,7 +42,17 @@
     "ru": "Арбитраж с картами",
     "en": "Arbitrage with cards"
    },
-   "videos": []
+   "videos": [
+    {
+     "id": "t3",
+     "title": {
+      "ru": "Тестовое видео",
+      "en": "Test video"
+     },
+     "price": 150,
+     "file": "test.mp4"
+    }
+   ]
   },
   {
    "id": 4,
@@ -30,7 +60,17 @@
     "ru": "Арбитраж международный",
     "en": "International arbitrage"
    },
-   "videos": []
+   "videos": [
+    {
+     "id": "t4",
+     "title": {
+      "ru": "Тестовое видео",
+      "en": "Test video"
+     },
+     "price": 150,
+     "file": "test.mp4"
+    }
+   ]
   },
   {
    "id": 5,
@@ -38,7 +78,17 @@
     "ru": "Арбитраж внутри СНГ",
     "en": "Arbitrage within the CIS"
    },
-   "videos": []
+   "videos": [
+    {
+     "id": "t5",
+     "title": {
+      "ru": "Тестовое видео",
+      "en": "Test video"
+     },
+     "price": 150,
+     "file": "test.mp4"
+    }
+   ]
   },
   {
    "id": 6,
@@ -46,7 +96,17 @@
     "ru": "P2P-связки: белый треугольник",
     "en": "P2P setups: white triangle"
    },
-   "videos": []
+   "videos": [
+    {
+     "id": "t6",
+     "title": {
+      "ru": "Тестовое видео",
+      "en": "Test video"
+     },
+     "price": 150,
+     "file": "test.mp4"
+    }
+   ]
   },
   {
    "id": 7,
@@ -54,7 +114,17 @@
     "ru": "P2P: чёрный треугольник",
     "en": "P2P: black triangle"
    },
-   "videos": []
+   "videos": [
+    {
+     "id": "t7",
+     "title": {
+      "ru": "Тестовое видео",
+      "en": "Test video"
+     },
+     "price": 150,
+     "file": "test.mp4"
+    }
+   ]
   },
   {
    "id": 8,
@@ -62,7 +132,17 @@
     "ru": "P2P: что такое фьючерсы",
     "en": "P2P: what are futures"
    },
-   "videos": []
+   "videos": [
+    {
+     "id": "t8",
+     "title": {
+      "ru": "Тестовое видео",
+      "en": "Test video"
+     },
+     "price": 150,
+     "file": "test.mp4"
+    }
+   ]
   },
   {
    "id": 9,
@@ -70,7 +150,17 @@
     "ru": "Арбитраж: основа",
     "en": "Arbitrage: the basics"
    },
-   "videos": []
+   "videos": [
+    {
+     "id": "t9",
+     "title": {
+      "ru": "Тестовое видео",
+      "en": "Test video"
+     },
+     "price": 150,
+     "file": "test.mp4"
+    }
+   ]
   },
   {
    "id": 10,
@@ -78,7 +168,17 @@
     "ru": "Обучение: купля-продажа тезера",
     "en": "Training: buying and selling Tether"
    },
-   "videos": []
+   "videos": [
+    {
+     "id": "t10",
+     "title": {
+      "ru": "Тестовое видео",
+      "en": "Test video"
+     },
+     "price": 150,
+     "file": "test.mp4"
+    }
+   ]
   },
   {
    "id": 11,
@@ -86,7 +186,17 @@
     "ru": "Обучение: что такое тезер",
     "en": "Training: what is Tether"
    },
-   "videos": []
+   "videos": [
+    {
+     "id": "t11",
+     "title": {
+      "ru": "Тестовое видео",
+      "en": "Test video"
+     },
+     "price": 150,
+     "file": "test.mp4"
+    }
+   ]
   },
   {
    "id": 12,
@@ -94,7 +204,17 @@
     "ru": "Тезер с нуля",
     "en": "Tether from scratch"
    },
-   "videos": []
+   "videos": [
+    {
+     "id": "t12",
+     "title": {
+      "ru": "Тестовое видео",
+      "en": "Test video"
+     },
+     "price": 150,
+     "file": "test.mp4"
+    }
+   ]
   }
  ]
 }

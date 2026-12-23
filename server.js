@@ -24,7 +24,7 @@ app.post('/api/pay',async(req,res)=>{
     if(!v||!/^\S+@\S+\.\S+$/.test(email||''))return res.status(400).json({error:'Неверные данные'});
     const orderId=crypto.randomBytes(16).toString('hex');
     const db=load();db[orderId]={videoId,email,amount:v.price,paid:false,created:Date.now()};save(db);
-    const p={pg_merchant_id:E.FP_MERCHANT_ID,pg_amount:v.price,pg_order_id:orderId,
+    const p={pg_merchant_id:E.FP_MERCHANT_ID,pg_amount:v.price,pg_currency:E.FP_CURRENCY||'USD',pg_order_id:orderId,
       pg_description:'Video course '+v.title.en,pg_salt:crypto.randomBytes(8).toString('hex'),
       pg_result_url:E.BASE_URL+'/fp/result',pg_success_url:E.BASE_URL+'/success.html?order='+orderId,
       pg_failure_url:E.BASE_URL+'/?failed=1',pg_user_contact_email:email,pg_request_method:'POST'};

@@ -26,8 +26,8 @@ async function init(){
 }
 function render(c){
  $('cats').innerHTML=c.categories.map(k=>`<div class="card"><h2>${k.id}. ${k.name?k.name.ru:'Категория'} <button onclick="renCat(${k.id})">✏️</button> <button class="r" onclick="delCat(${k.id})">Удалить</button></h2>
- ${k.videos.map(v=>`<div class="v"><span>${v.title.ru} / ${v.title.en} — ${v.price} сом <small>(${v.file})</small></span><button class="r" onclick="delVid('${v.id}')">✕</button></div>`).join('')}
- <div style="margin-top:10px"><input id="r${k.id}" placeholder="Название RU"><input id="e${k.id}" placeholder="Title EN"><input id="p${k.id}" type="number" placeholder="Цена" style="width:90px"><input id="f${k.id}" type="file" accept="video/*"><button onclick="addVid(${k.id})">Загрузить видео</button> <span id="s${k.id}"></span></div></div>`).join('');
+ ${k.videos.map(v=>`<div class="v"><span>${v.title.ru} / ${v.title.en} — $${v.price} <small>(${v.file})</small></span><button class="r" onclick="delVid('${v.id}')">✕</button></div>`).join('')}
+ <div style="margin-top:10px"><input id="r${k.id}" placeholder="Название RU"><input id="e${k.id}" placeholder="Title EN"><input id="p${k.id}" type="number" placeholder="Цена, $" style="width:90px"><input id="f${k.id}" type="file" accept="video/*"><button onclick="addVid(${k.id})">Загрузить видео</button> <span id="s${k.id}"></span></div></div>`).join('');
 }
 async function reload(){render(await api('/admin/api/catalog'))}
 async function addCat(){const ru=prompt('Название категории (RU)');if(!ru)return;const en=prompt('Category name (EN), можно оставить пустым')||ru;await api('/admin/api/category','POST',{nameRu:ru,nameEn:en});reload()}
@@ -45,7 +45,7 @@ function addVid(id){
 }
 async function orders(){
  const o=await api('/admin/api/orders');
- $('orders').innerHTML='<tr><th>Дата</th><th>Email</th><th>Видео</th><th>Сумма</th><th>Статус</th></tr>'+o.map(x=>`<tr><td>${new Date(x.created).toLocaleString()}</td><td>${x.email}</td><td>${x.video}</td><td>${x.amount}</td><td>${x.paid?'✅ оплачен':'⏳'}</td></tr>`).join('');
+ $('orders').innerHTML='<tr><th>Дата</th><th>Email</th><th>Видео</th><th>Сумма</th><th>Статус</th></tr>'+o.map(x=>`<tr><td>${new Date(x.created).toLocaleString()}</td><td>${x.email}</td><td>${x.video}</td><td>$${x.amount}</td><td>${x.paid?'✅ оплачен':'⏳'}</td></tr>`).join('');
 }
 init();
 </script></body></html>

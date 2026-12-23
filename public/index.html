@@ -38,7 +38,7 @@ fetch('/api/catalog').then(r=>r.json()).then(cs=>{data=cs;
  chips.innerHTML=`<button class="on" onclick="show(0,this)">${t('all')}</button>`+cs.map(c=>`<button onclick="show(${c.id},this)">${nm(c)}</button>`).join('');show(0)});
 function show(id,btn){
  if(btn){document.querySelectorAll('.chips button').forEach(b=>b.className='');btn.className='on'}
- const h=data.filter(c=>!id||c.id===id).map(c=>c.videos.map(v=>`<div class="card"><div class="th"><span class="tag">${nm(c)}</span>🎬</div><div class="cb"><h3>${v.title[L]}</h3><div class="row"><span class="price">${v.price} <small>${t('som')}</small></span><button class="btn" onclick="buy('${v.id}','${v.title[L].replace(/'/g,'')}')">${t('buy')}</button></div></div></div>`).join('')).join('');
+ const h=data.filter(c=>!id||c.id===id).map(c=>c.videos.map(v=>`<div class="card"><div class="th"><span class="tag">${nm(c)}</span>🎬</div><div class="cb"><h3>${v.title[L]}</h3><div class="row"><span class="price">$${v.price}</span><button class="btn" onclick="buy('${v.id}','${v.title[L].replace(/'/g,'')}')">${t('buy')}</button></div></div></div>`).join('')).join('');
  grid.innerHTML=h||`<p style="color:#9a95b8">${t('soon')}</p>`;
 }
 function buy(id,x){cur=id;mt.textContent=x;m.style.display='flex'}

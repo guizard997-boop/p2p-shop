@@ -3,3 +3,4 @@ node_modules
 orders.json
 videos/*
 !videos/.gitkeep
+!videos/test.mp4
